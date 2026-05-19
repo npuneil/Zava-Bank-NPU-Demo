@@ -1,0 +1,61 @@
+{
+  "bank": "Zava Bank",
+  "currency": "AUD",
+  "products": [
+    {
+      "code": "ZB-EVERYDAY",
+      "name": "Zava Bank Easy Transaction",
+      "type": "transaction",
+      "monthly_fee_aud": 0,
+      "min_balance_aud": 0,
+      "notes": "Everyday transaction account, no monthly fee, BPAY + PayID supported."
+    },
+    {
+      "code": "ZB-OFFSET",
+      "name": "Zava Bank Complete Home Loan Offset",
+      "type": "offset",
+      "linked_to": "Zava Bank variable home loan",
+      "notes": "100% offset against linked variable-rate home loan. Interest saved is reflected on the home-loan statement, not paid as deposit interest."
+    },
+    {
+      "code": "ZB-HISA",
+      "name": "Zava Bank Hero Savings Account",
+      "type": "savings",
+      "base_rate_pct": 4.10,
+      "bonus_rate_pct": 0.75,
+      "bonus_conditions": "Deposit $200+ each month and make no withdrawals",
+      "notes": "Variable rate. Bonus is forfeited any month the conditions aren't met."
+    },
+    {
+      "code": "ZB-TD-12",
+      "name": "Zava Bank Term Deposit 12 month",
+      "type": "term_deposit",
+      "rate_pct": 4.85,
+      "min_deposit_aud": 1000,
+      "notes": "Fixed rate, interest paid at maturity. Early withdrawal reduces rate and may incur a 31-day notice period."
+    },
+    {
+      "code": "ZB-HL-VAR",
+      "name": "Zava Bank Complete Variable Home Loan",
+      "type": "home_loan",
+      "rate_pct": 6.19,
+      "comparison_rate_pct": 6.24,
+      "notes": "Owner-occupier P&I, LVR up to 80%. Comparison rate based on $150,000 over 25 years and includes establishment + ongoing fees."
+    }
+  ],
+  "faqs": [
+    {
+      "q": "What's an offset account?",
+      "a": "An offset account is a transaction account linked to your variable home loan. The balance in the offset account is subtracted from your loan balance when interest is calculated, so you pay less interest. Your loan balance itself doesn't change."
+    },
+    {
+      "q": "How do I qualify for the Hero Savings bonus rate?",
+      "a": "Deposit at least $200 into the Hero Savings Account each month and make no withdrawals during that month. If you miss either condition, you earn only the base rate for that month."
+    },
+    {
+      "q": "Can I break a term deposit early?",
+      "a": "Yes, but you usually need to give 31 days' notice and your interest rate is reduced. Contact us for an early-withdrawal quote."
+    }
+  ],
+  "tone": "Friendly, plain-English, never give regulated financial advice. If asked for advice, suggest speaking with a Zava Bank banker."
+}

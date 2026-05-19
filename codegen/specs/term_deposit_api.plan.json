@@ -1,0 +1,23 @@
+{
+  "project": "Zava Bank Term Deposit Calculator API",
+  "stack": "python-flask",
+  "files": [
+    {"path": "app.py",              "purpose": "Flask app: routes for /products, /calculate, /health. Wires validation and catalogue."},
+    {"path": "catalogue.py",        "purpose": "In-memory Zava Bank term-deposit product catalogue with rates by term band."},
+    {"path": "calculator.py",       "purpose": "Pure interest math: simple + compounding helpers, AUD rounding."},
+    {"path": "validation.py",       "purpose": "Input validation: principal bounds, term bounds, product code lookup."},
+    {"path": "tests/test_calculator.py", "purpose": "pytest cases: happy path, boundary terms, invalid principal, unknown product."},
+    {"path": "tests/test_app.py",   "purpose": "pytest Flask client cases: GET /products, POST /calculate, error shapes."},
+    {"path": "README.md",           "purpose": "Setup, run, curl examples, design notes."}
+  ],
+  "endpoints": [
+    {"method": "GET",  "path": "/products",  "response_shape": {"products": [{"code": "str", "name": "str", "rate_pct": "float"}]}},
+    {"method": "POST", "path": "/calculate", "request_shape": {"principal_aud": "float", "term_months": "int", "product_code": "str"}, "response_shape": {"product_code": "str", "principal_aud": "float", "term_months": "int", "rate_pct": "float", "interest_aud": "float", "maturity_aud": "float", "effective_rate_pct": "float"}}
+  ],
+  "validation_rules": [
+    "principal_aud >= 1000 and principal_aud <= 5000000",
+    "1 <= term_months <= 60",
+    "product_code in catalogue"
+  ],
+  "notes": "Compute simple-interest accrual for terms <= 12 months; monthly-compounding for terms > 12 months. Return all monetary values rounded to 2dp."
+}

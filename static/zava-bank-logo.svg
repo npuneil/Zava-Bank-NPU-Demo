@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 60" role="img" aria-label="Zava Bank (placeholder)">
+  <rect width="240" height="60" fill="#000000"/>
+  <rect x="14" y="14" width="32" height="32" fill="#FFCC00"/>
+  <text x="56" y="28" fill="#FFFFFF" font-family="Segoe UI, Arial, sans-serif" font-size="13" font-weight="700">ZAVA</text>
+  <text x="56" y="46" fill="#FFCC00" font-family="Segoe UI, Arial, sans-serif" font-size="13" font-weight="700">BANK</text>
+</svg>

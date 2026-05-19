@@ -1,0 +1,17 @@
+{
+  "id": "term_deposit_api",
+  "name": "Zava Bank Term Deposit Calculator API",
+  "summary": "A small Flask service that lets Zava Bank customers compare term-deposit options. Takes principal, term in months, and product code; returns projected interest, maturity value, and effective rate. Includes input validation, an in-memory product catalogue, pytest tests, and a README.",
+  "stack": "python-flask",
+  "endpoints": [
+    {"method": "GET",  "path": "/products",      "purpose": "List available term-deposit products"},
+    {"method": "POST", "path": "/calculate",     "purpose": "Calculate interest + maturity value"},
+    {"method": "GET",  "path": "/health",        "purpose": "Liveness probe"}
+  ],
+  "constraints": [
+    "Australian-dollar amounts, 2dp",
+    "Terms 1-60 months",
+    "Reject principal < 1000 AUD or > 5_000_000 AUD",
+    "No external dependencies beyond Flask + pytest"
+  ]
+}
